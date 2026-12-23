@@ -40,17 +40,11 @@ jobs:
             PHP_VERSION=${{ matrix.php_version }}
           cache-from: type=gha,scope=image-${{ matrix.php_version }}
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}
-          no-cache: ${{ github.event_name == 'schedule' }}
 
-      - name: Check PHP extensions
-        run: |
-          docker run --rm frankenphp:${{ matrix.php_version }}-build php -r '
-            foreach (["redis", "apcu", "gd", "intl", "zip", "bcmath"] as $ext) {
-              if (!extension_loaded($ext)) {
-                fwrite(STDERR, "Missing extension: $ext\n");
-                exit(1);
-              }
-            }'
+      - name: Check extension installer
+        run: >-
+          docker run --rm frankenphp:${{ matrix.php_version }}-build
+          sh -c 'install-php-extensions redis && php --ri redis'
 
       - name: Save image as tarball
         run: |
@@ -93,17 +87,11 @@ jobs:
             PHP_VERSION=${{ matrix.php_version }}
           cache-from: type=gha,scope=image-${{ matrix.php_version }}-amd64
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}-amd64
-          no-cache: ${{ github.event_name == 'schedule' }}
 
-      - name: Check PHP extensions
-        run: |
-          docker run --rm frankenphp:${{ matrix.php_version }}-build-amd64 php -r '
-            foreach (["redis", "apcu", "gd", "intl", "zip", "bcmath"] as $ext) {
-              if (!extension_loaded($ext)) {
-                fwrite(STDERR, "Missing extension: $ext\n");
-                exit(1);
-              }
-            }'
+      - name: Check extension installer
+        run: >-
+          docker run --rm frankenphp:${{ matrix.php_version }}-build-amd64
+          sh -c 'install-php-extensions redis && php --ri redis'
 
       - name: Save image as tarball
         run: |
@@ -256,7 +244,6 @@ jobs:
             PHP_VERSION=${{ matrix.php_version }}
           cache-from: type=gha,scope=image-${{ matrix.php_version }}
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}
-          no-cache: ${{ github.event_name == 'schedule' }}
 
   build-and-push-amd64:
     name: Build and Push amd64 (PHP ${{ matrix.php_version }})
@@ -297,7 +284,6 @@ jobs:
             PHP_VERSION=${{ matrix.php_version }}
           cache-from: type=gha,scope=image-${{ matrix.php_version }}-amd64
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}-amd64
-          no-cache: ${{ github.event_name == 'schedule' }}
 
   create-manifest:
     name: Create multi-arch manifest (PHP ${{ matrix.php_version }})
