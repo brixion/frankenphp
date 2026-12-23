@@ -41,6 +41,11 @@ jobs:
           cache-from: type=gha,scope=image-${{ matrix.php_version }}
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}
 
+      - name: Check extension installer
+        run: >-
+          docker run --rm frankenphp:${{ matrix.php_version }}-build
+          sh -c 'install-php-extensions redis && php --ri redis'
+
       - name: Save image as tarball
         run: |
           docker save frankenphp:${{ matrix.php_version }}-build \
@@ -82,6 +87,11 @@ jobs:
             PHP_VERSION=${{ matrix.php_version }}
           cache-from: type=gha,scope=image-${{ matrix.php_version }}-amd64
           cache-to: type=gha,mode=max,scope=image-${{ matrix.php_version }}-amd64
+
+      - name: Check extension installer
+        run: >-
+          docker run --rm frankenphp:${{ matrix.php_version }}-build-amd64
+          sh -c 'install-php-extensions redis && php --ri redis'
 
       - name: Save image as tarball
         run: |
