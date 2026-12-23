@@ -1,4 +1,5 @@
 ARG PHP_VERSION=8.5.14
+FROM ghcr.io/mlocati/install-php-extensions:latest AS install-php-extensions
 FROM dunglas/frankenphp:php${PHP_VERSION}-alpine
 
 # Install system dependencies
@@ -35,7 +36,7 @@ RUN set -eux; \
 # configure prompts of PECL packages by position, so redis 6.4.0 (one prompt more) broke the build
 # of every app. Its successor passes the options by name. It comes after the step above, because it
 # only understands @composer temporarily.
-COPY --chmod=755 --from=ghcr.io/mlocati/install-php-extensions \
+COPY --chmod=755 --from=install-php-extensions \
     /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 
 # Extension shared by nearly all apps, so they don't compile it in their own builds.
