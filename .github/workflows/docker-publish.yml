@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
 
@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
 
@@ -112,7 +112,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
 
@@ -162,7 +162,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
 
@@ -213,7 +213,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
       packages: write
@@ -253,7 +253,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
       packages: write
@@ -293,7 +293,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: [8.3, 8.4, 8.5.14, 8.6.1]
+        php_version: [8.3.38, 8.4.29, 8.5.14, 8.6.1]
     permissions:
       contents: read
       packages: write
