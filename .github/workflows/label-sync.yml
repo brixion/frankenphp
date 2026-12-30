@@ -15,4 +15,5 @@ permissions:
 
 jobs:
   label-sync:
+    name: Label Sync
     uses: brixion/.github/.github/workflows/label-sync.yml@main
