@@ -15,16 +15,11 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
-  should-run:
-    permissions:
-      contents: read
-      pull-requests: read
-    uses: brixion/workflows/.github/workflows/reusable-should-run.yml@main
-
   lint:
-    needs: should-run
-    if: needs.should-run.outputs.should-run == 'true'
     name: Lint
     uses: brixion/workflows/.github/workflows/reusable-lint.yml@main
+    with:
+      skip-renovate-merges: true
